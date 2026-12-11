@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYSU_TSHIRT | T-Shirt Store</title>
+<style>
+:root{--blue:#168cf5;--blue2:#e8f4ff;--navy:#12365b;--ink:#19324d;--muted:#6b7f95;--white:#fff;--line:#dceafa;--shadow:0 12px 32px #1b6eb51a}
+*{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{background:linear-gradient(120deg,#0879e8,#42b5ff);color:white;padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 25px #168cf533}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:#168cf5;display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{margin:0;font-size:22px;letter-spacing:1px}.brand p{margin:4px 0 0;font-size:12px;opacity:.9}.header-right{display:flex;align-items:center;gap:12px}.pill{background:#ffffff26;border:1px solid #ffffff55;border-radius:30px;padding:10px 15px;color:white;font-weight:700}
+main{max-width:1200px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(115deg,#d9efff,#fff);border:1px solid #c9e6ff;border-radius:25px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px;overflow:hidden}.hero h2{font-size:clamp(27px,4vw,43px);line-height:1.08;margin:0 0 12px;color:#104b83}.hero p{color:#53718e;max-width:550px;line-height:1.6;margin:0 0 20px}.hero-tag{display:inline-block;background:#168cf5;color:#fff;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:14px}.hero-art{font-size:105px;filter:drop-shadow(0 12px 10px #168cf533);padding:0 30px}
+.btn{background:var(--blue);color:#fff;padding:11px 16px;border-radius:12px;font-weight:750;transition:.2s}.btn:hover{background:#086bc7;transform:translateY(-1px)}.btn.secondary{background:#e7f3ff;color:#0879e8}.btn.danger{background:#fff0f0;color:#d43d4c}.btn.small{padding:7px 10px;font-size:13px;border-radius:9px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:25px 0 16px}.section-head h2{margin:0;color:#164b7b;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar input{flex:1;min-width:190px}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#168cf5;box-shadow:0 0 0 3px #168cf51c}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.product img{width:100%;height:205px;object-fit:cover;background:#eaf5ff}.product-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}.product h3{margin:0;font-size:16px}.desc{font-size:12px;color:var(--muted);margin-top:-5px}.price{font-weight:850;color:#0879e8;font-size:18px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.options label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.options select{padding:8px;border-radius:9px;border:1px solid var(--line);width:100%;background:white;color:var(--ink)}.product .btn{width:100%;margin-top:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);position:sticky;top:16px}.panel h2{margin:0 0 14px;font-size:20px;color:#164b7b}.cart-empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 5px}.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #edf3fa}.cart-item strong{font-size:13px}.cart-item small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:7px;margin-top:8px}.qty button{width:24px;height:24px;border-radius:7px;background:#e8f4ff;color:#0879e8;font-weight:900}.remove{color:#d43d4c;background:none;font-size:12px;padding:4px}.total{display:flex;justify-content:space-between;font-weight:850;font-size:18px;padding:16px 0;color:#164b7b}.wa{width:100%;background:#16a765;color:white;padding:13px;border-radius:12px;font-weight:800}.wa:hover{background:#118b54}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.add-box{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.add-box h2{margin:0 0 5px;color:#164b7b}.add-box p{margin:0 0 15px;color:var(--muted);font-size:13px}.add-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.add-form .wide{grid-column:span 2}.add-form button{align-self:end}
+footer{text-align:center;padding:25px;color:#71879c;font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12365b;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.panel{position:static}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.add-form{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){header{padding:16px 18px}.brand h1{font-size:18px}.header-right .pill{font-size:12px;padding:8px}.hero{padding:24px}.hero-art{font-size:65px;padding:0}.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:145px}.product-body{padding:10px}.product h3{font-size:14px}.options{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.add-form{grid-template-columns:1fr}.add-form .wide{grid-column:span 1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">R</div><div><h1>RYSU_TSHIRT</h1><p>Wear your style. Own your day.</p></div></div>
+ <div class="header-right"><div class="pill">✨ New Collection</div><div class="pill" id="headerCart">🛒 0 item</div></div>
+</header>
+<main>
+ <section class="hero">
+  <div><span class="hero-tag">FRESH DROP • 2026</span><h2>Temukan gaya<br>terbaikmu.</h2><p>Koleksi t-shirt pilihan dengan warna yang bisa kamu tentukan sendiri. Pilih produk, masukkan ke keranjang, lalu pesan langsung melalui WhatsApp.</p><a href="#koleksi"><button class="btn">Belanja Sekarang →</button></a></div>
+  <div class="hero-art">👕</div>
+ </section>
+ <div class="section-head" id="koleksi"><div><h2>Koleksi T-Shirt</h2><p>8 desain pilihan untuk melengkapi gayamu.</p></div></div>
+ <div class="toolbar"><input class="field" id="search" placeholder="Cari nama t-shirt..." oninput="renderProducts()"><select class="field" id="sort" style="max-width:190px" onchange="renderProducts()"><option value="default">Urutkan: Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+ <div class="layout">
+  <section><div class="products" id="products"></div>
+   <section class="add-box">
+    <h2>＋ Tambah Produk</h2><p>Tambahkan desain t-shirt baru ke katalog toko.</p>
+    <form class="add-form" id="addForm">
+     <input class="field" id="newName" placeholder="Nama produk" required>
+     <input class="field" id="newPrice" type="number" min="1" placeholder="Harga (Rp)" required>
+     <input class="field wide" id="newImage" type="url" placeholder="URL gambar produk (https://...)" required>
+     <input class="field" id="newDesc" placeholder="Deskripsi singkat">
+     <button class="btn" type="submit">Tambah ke Katalog</button>
+    </form>
+   </section>
+  </section>
+  <aside class="panel">
+   <h2>🛒 Keranjang Belanja</h2><div id="cartItems"><div class="cart-empty">Keranjang masih kosong.<br>Yuk pilih t-shirt favoritmu!</div></div>
+   <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+   <button class="wa" onclick="checkout()">Pesan via WhatsApp</button>
+   <p class="note">Pesanan akan dirangkum otomatis dan dikirim ke WhatsApp toko. Pastikan jumlah, warna, dan ukuran sudah benar.</p>
+  </aside>
+ </div>
+</main>
+<footer>© 2026 RYSU_TSHIRT • Made for your everyday style 💙</footer>
+<div class="toast" id="toast"></div>
+<script>
+const waNumber = "62881024993610";
+const colors = ["Putih","Hitam","Biru","Navy","Merah","Cream","Abu-abu"];
+const sizes = ["S","M","L","XL","XXL"];
+const productsData = [
+ {id:1,name:"Classic Basic Tee",price:79000,desc:"T-shirt basic nyaman untuk harian.",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",colors:["Putih","Hitam","Navy","Cream"]},
+ {id:2,name:"Urban Streetwear",price:99000,desc:"Gaya streetwear simpel dan modern.",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800",colors:["Hitam","Putih","Abu-abu"]},
+ {id:3,name:"Minimalist Graphic",price:109000,desc:"Desain grafis untuk tampilan standout.",image:"https://images.unsplash.com/photo-1562157873-818bc0726f68?w=800",colors:["Putih","Hitam","Biru"]},
+ {id:4,name:"Oversized Comfort",price:119000,desc:"Potongan oversized yang santai.",image:"https://images.unsplash.com/photo-155-shirt?auto=format&w=800",colors:["Hitam","Cream","Abu-abu"]},
+ {id:5,name:"Vintage Washed Tee",price:115000,desc:"Nuansa vintage untuk outfit kasual.",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800",colors:["Navy","Merah","Abu-abu"]},
+ {id:6,name:"Sport Active Tee",price:95000,desc:"Ringan untuk aktivitas dan olahraga.",image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800",colors:["Biru","Hitam","Putih"]},
+ {id:7,name:"Essential Pocket Tee",price:89000,desc:"Detail saku kecil, tampilan clean.",image:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800",colors:["Putih","Cream","Hitam"]},
+ {id:8,name:"Premium Cotton Tee",price:129000,desc:"Tampilan premium dengan bahan cotton.",image:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800",colors:["Hitam","Putih","Navy"]}
+];
+let cart=[];
+const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
+function renderProducts(){
+ let list=[...productsData],q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;
+ list=list.filter(p=>p.name.toLowerCase().includes(q));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="product">
+  <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/700x500/e8f4ff/168cf5?text=RYSU+T-SHIRT'">
+  <div class="product-body"><h3>${escapeHTML(p.name)}</h3><div class="desc">${escapeHTML(p.desc||"Pilihan gaya dari RYSU_TSHIRT.")}</div><div class="price">${rupiah(p.price)}</div>
+   <div class="options"><div><label>Warna</label><select id="color-${p.id}">${(p.colors||colors).map(c=>`<option>${escapeHTML(c)}</option>`).join("")}</select></div><div><label>Ukuran</label><select id="size-${p.id}">${sizes.map(s=>`<option>${s}</option>`).join("")}</select></div></div>
+   <button class="btn" onclick="addToCart(${p.id})">＋ Tambah ke Keranjang</button>
+  </div>
+ </article>`).join("")||"<p>Produk tidak ditemukan.</p>";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addToCart(id){
+ const p=productsData.find(x=>x.id===id),color=document.getElementById("color-"+id).value,size=document.getElementById("size-"+id).value;
+ const found=cart.find(x=>x.id===id&&x.color===color&&x.size===size);
+ if(found)found.qty++;else cart.push({id,name:p.name,price:p.price,color,size,qty:1});
+ renderCart();showToast("Produk ditambahkan ke keranjang!");
+}
+function changeQty(index,delta){cart[index].qty+=delta;if(cart[index].qty<=0)cart.splice(index,1);renderCart();}
+function removeItem(index){cart.splice(index,1);renderCart();}
+function renderCart(){
+ const el=document.getElementById("cartItems"),count=cart.reduce((a,b)=>a+b.qty,0),total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+ document.getElementById("headerCart").textContent="🛒 "+count+" item";document.getElementById("total").textContent=rupiah(total);
+ if(!cart.length){el.innerHTML='<div class="cart-empty">Keranjang masih kosong.<br>Yuk pilih t-shirt favoritmu!</div>';return;}
+ el.innerHTML=cart.map((x,i)=>`<div class="cart-item"><div><strong>${escapeHTML(x.name)}</strong><small>${x.color} • Size ${x.size}<br>${rupiah(x.price)} / pcs</small><div class="qty"><button onclick="changeQty(${i},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${i},1)">+</button></div></div><button class="remove" onclick="removeItem(${i})">Hapus</button></div>`).join("");
+}
+function checkout(){
+ if(!cart.length){showToast("Keranjang masih kosong.");return;}
+ const lines=cart.map((x,i)=>`${i+1}. ${x.name}\n   Warna: ${x.color} | Ukuran: ${x.size} | Qty: ${x.qty}\n   Subtotal: ${rupiah(x.price*x.qty)}`);
+ const total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+ const msg=`Halo RYSU_TSHIRT! Saya ingin memesan:%0A%0A${encodeURIComponent(lines.join("\n\n"))}%0A%0A*TOTAL: ${rupiah(total)}*%0A%0ANama:%0AAlamat pengiriman:%0AMetode pembayaran:`;
+ window.open(`https://wa.me/${waNumber}?text=${msg}`,"_blank");
+}
+document.getElementById("addForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),image=document.getElementById("newImage").value.trim(),desc=document.getElementById("newDesc").value.trim();
+ if(!name||price<=0||!image){showToast("Lengkapi nama, harga, dan URL gambar.");return;}
+ productsData.push({id:Date.now(),name,price,image,desc,colors:[...colors]});e.target.reset();renderProducts();showToast("Produk baru berhasil ditambahkan!");
+});
+function showToast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200);}
+renderProducts();renderCart();
+</script>
+</body>
+</html>
